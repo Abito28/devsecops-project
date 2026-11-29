@@ -38,7 +38,7 @@ jobs:
         run: docker build -t myapp:ci app
 
       - name: Save image
-        run: docker save myapp:ci -o "$RUNNER_TEMP/myapp.tar"
+        run: docker save myapp:trivy -o "$RUNNER_TEMP/myapp.tar"
 
       - name: Scan image
         run: |
