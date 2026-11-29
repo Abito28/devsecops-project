@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
 
       - name: Build image
-        run: docker build -t myapp:ci app
+        run: docker build -t myapp:trivy app
 
       - name: Save image
         run: docker save myapp:trivy -o "$RUNNER_TEMP/myapp.tar"
