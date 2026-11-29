@@ -1,0 +1,38 @@
+name: Docker Hadolint
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  changes:
+    name: docker hadolint changes
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+    steps:
+      - uses: dorny/paths-filter@7b450fff21473bca461d4b92ce414b9d0420d706   # v4.0.2
+        id: filter
+        with:
+          filters: |
+            app:
+              - 'app/**'
+              - '.github/workflows/docker-*.yml'
+
+  hadolint:
+    name: Docker Hadolint
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run hadolint
+        run: docker run --rm -i hadolint/hadolint:v2.15.1-alpine < app/Dockerfile
