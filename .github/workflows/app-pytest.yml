@@ -1,0 +1,46 @@
+name: App Pytest
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  changes:
+    name: app pytest changes
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+    steps:
+      - uses: dorny/paths-filter@7b450fff21473bca461d4b92ce414b9d0420d706   # v4.0.2
+        id: filter
+        with:
+          filters: |
+            app:
+              - 'app/**'
+              - '.github/workflows/app-pytest.yml'
+
+  pytest:
+    name: Pytest
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2   # 10.3.3
+        with:
+          version: "0.13.8"
+          enable-cache: false
+
+      - name: Run pytest
+        working-directory: app
+        run: |
+          uv sync --locked
+          uv run pytest -v
