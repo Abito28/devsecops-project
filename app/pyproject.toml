@@ -10,3 +10,8 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.163.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
