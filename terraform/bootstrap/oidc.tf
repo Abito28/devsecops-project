@@ -218,3 +218,31 @@ resource "aws_iam_role_policy" "destroy_state" {
     ]
   })
 }
+
+#ECR push role
+
+resource "aws_iam_role" "ecr_push" {
+  name = "devsecops-dev-role-github-ecr-push"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Federated = aws_iam_openid_connect_provider.github.arn }
+      Action    = "sts:AssumeRoleWithWebIdentity"
+      Condition = {
+        StringEquals = {
+          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+          "token.actions.githubusercontent.com:sub" = "repo:${local.github_repo}:ref:refs/heads/main"
+        }
+      }
+    }]
+  })
+
+  tags = {
+    Name        = "devsecops-dev-role-ecr-push"
+    Project     = "devsecops"
+    Owner       = "shimizu"
+    Environment = "dev"
+  }
+}
