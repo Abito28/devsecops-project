@@ -35,6 +35,14 @@ resource "aws_ecs_task_definition" "devsecops_dev_ecs_task_definition" {
       essential              = true
       readonlyRootFilesystem = true
 
+      healthCheck = {
+        command     = ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+        interval    = 30
+        timeout     = 5
+        retries     = 3
+        startPeriod = 30
+      }
+
       portMappings = [
         {
           containerPort = 8000
@@ -103,6 +111,11 @@ resource "aws_ecs_service" "devsecops_dev_ecs_service" {
     subnets          = [var.public_subnet_id]
     security_groups  = [aws_security_group.devsecops_dev_sg_ecs.id]
     assign_public_ip = true
+  }
+
+  deployment_circuit_breaker {
+    enable   = true
+    rollback = true
   }
 
   tags = {
