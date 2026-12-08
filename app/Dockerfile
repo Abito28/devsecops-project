@@ -4,7 +4,7 @@ FROM python:3.12.11-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453
 #「最新の修正版に上げる」目的と矛盾するため、DL3008は許容
 #hadolint ignore=DL3008
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 \
+    && apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 libssl3t64 openssl openssl-provider-legacy \
     && rm -rf /var/lib/apt/lists/*
 
 ARG APP_USER=user
