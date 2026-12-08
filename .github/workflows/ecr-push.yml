@@ -41,3 +41,16 @@ jobs:
         run: |
           docker build -t "$IMAGE_URI" app
           docker push "$IMAGE_URI"
+
+  deploy:
+      name: Deploy to ECS (apply)
+      needs: build-and-push
+      if: github.event_name == 'push' && vars.AUTO_APPLY == 'true'
+      permissions:
+       id-token: write
+       contents: read
+      uses: ./.github/workflows/terraform-apply.yml
+      with:
+       image_tag: ${{ github.sha }}
+      secrets:
+       AWS_APPLY_ROLE_ARN: ${{ secrets.AWS_APPLY_ROLE_ARN }}         

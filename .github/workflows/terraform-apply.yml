@@ -7,6 +7,16 @@ on:
         description: 'The image tag in ECR'
         required: true
         type: string
+        
+  workflow_call:
+    inputs:
+      image_tag:
+        description: 'The image tag in ECR'
+        required: true
+        type: string
+    secrets:
+      AWS_APPLY_ROLE_ARN:
+        required: true
 
 permissions:
   id-token: write
@@ -14,6 +24,10 @@ permissions:
 
 jobs:
   apply:
+    concurrency:
+      group: terraform-state
+      cancel-in-progress: false
+
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
