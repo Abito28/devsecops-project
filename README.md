@@ -66,55 +66,11 @@ IAM権限やネットワークアクセスについても、必要な範囲に�
 
 ### 3.1 構成図
 
-```mermaid
-flowchart TB
-    GH["GitHub Repository"]
+## AWS Architecture
 
-    subgraph GHA["GitHub Actions"]
-        CI["CI<br/>Terraform Check / Checkov<br/>Trivy / Hadolint<br/>Gitleaks / Pytest"]
-        CD["CD<br/>Docker Build & Push"]
-        APPLY["Terraform Apply<br/>ECS Deployment"]
-        DESTROY["Terraform Destroy"]
-    end
+以下に、本プロジェクトのAWSインフラ構成を示します。
 
-    subgraph AWS["AWS ap-northeast-1（Tokyo）"]
-        OIDC["IAM OIDC Provider"]
-        IAM["IAM Roles<br/>Plan / Apply / Destroy / ECR Push"]
-
-        ECR["Amazon ECR<br/>Container Image Repository"]
-
-        subgraph VPC["VPC 10.0.0.0/16"]
-            IGW["Internet Gateway"]
-
-            subgraph PUBLIC["Public Subnet 10.0.1.0/24"]
-                ECS["Amazon ECS Fargate<br/>Cluster / Service / Task"]
-                SG["Security Group<br/>TCP 8000 Inbound<br/>Default: No Inbound Rules"]
-            end
-
-            subgraph PRIVATE["Private Subnet 10.0.2.0/24"]
-                UNUSED["Created for future use<br/>Not currently used by ECS"]
-            end
-        end
-
-        CW["Amazon CloudWatch Logs<br/>Retention: 7 days"]
-        S3["Amazon S3<br/>Terraform Remote State"]
-    end
-
-    GH --> CI
-    CI --> CD
-    GH --> OIDC
-    OIDC --> IAM
-    CD --> IAM
-    IAM --> ECR
-    ECR --> ECS
-    APPLY --> IAM
-    IAM --> ECS
-    ECS --> SG
-    ECS --> CW
-    ECS --> IGW
-    APPLY --> S3
-    DESTROY --> S3
-```
+![AWS Architecture](images/architecture.png)
 
 ※ 図は構成の概念図です。Private Subnetは作成済みですが、現時点ではECSの配置先として使用していません。また、Terraform State用S3バケットは初期セットアップ時にAWSコンソールから作成しています。
 
