@@ -1,3 +1,4 @@
+<img width="1381" height="782" alt="devsecops drawio" src="https://github.com/user-attachments/assets/adf536c5-a30e-48e0-8add-5b0a7a1faf76" />
 # devsecops-project
 This is my first DevSecOps project built in AWS. Trying to study and understand the basics of DevSecOps 
 
@@ -70,6 +71,7 @@ IAM権限やネットワークアクセスについても、必要な範囲に�
 
 以下に、本プロジェクトのAWSインフラ構成を示します。
 
+<img width="1381" height="782" alt="devsecops drawio" src="https://github.com/user-attachments/assets/6c9e1531-ffbf-4d8d-a5f6-ec3cf6a31b8a" />
 ![AWS Architecture](images/architecture.png)
 
 ※ 図は構成の概念図です。Private Subnetは作成済みですが、現時点ではECSの配置先として使用していません。また、Terraform State用S3バケットは初期セットアップ時にAWSコンソールから作成しています。
