@@ -1,5 +1,4 @@
-<img width="1381" height="782" alt="devsecops drawio" src="https://github.com/user-attachments/assets/adf536c5-a30e-48e0-8add-5b0a7a1faf76" />
-# devsecops-project
+# Devsecops-project
 This is my first DevSecOps project built in AWS. Trying to study and understand the basics of DevSecOps 
 
 # AWS DevSecOps Infrastructure & CI/CD Learning Project
