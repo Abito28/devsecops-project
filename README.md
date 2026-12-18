@@ -25,7 +25,7 @@ DevSecOpsを意識し、TerraformによるInfrastructure as Code（IaC）、GitH
 
 ## 3. 構成図（現時点の構成）
 
-![AWS Architecture](images/architecture.png)
+![AWS Architecture](./images/architecture.png)
 
 ※ 現在実装しているAWSインフラおよびCI/CDの構成を示しています。
 
